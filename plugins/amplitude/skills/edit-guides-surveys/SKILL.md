@@ -88,7 +88,7 @@ A guide's or survey's look comes from the theme in its `theme_id`.
 - **Find one:** `["themes", "list"]` with `project`, then `["themes", "get"]` for its details. Pick a theme whose `platform` matches the item's `platform`.
 - **Apply it:** `["guides", "update"]` or `["surveys", "update"]` with `theme-id` and `latest-version`. Pass `theme-id: "null"` for the project's default theme.
 - **Custom styling:** a theme with `is_internal: true` is one item's custom styling. It can't be applied to another item. Applying a different theme to an item with custom styling deletes that styling, so confirm with the user first.
-- **Errors:** `platform_mismatch`, `theme_is_internal` and `not_found` mean the theme can't be used on this item. Pick another one from `themes list`. A 403 `operation_not_enabled` means theme writes aren't enabled for this project. Tell the user to change the theme in the app.
+- **Errors:** a 400 `validation_error` on `field: theme_id` (`code: upstream_validation`) means the theme can't be used on this item (for example, wrong platform, archived, custom styling, or not found). Show the error's `message` and pick another theme from `themes list`. A 403 `operation_not_enabled` means theme writes aren't enabled for this project. Tell the user to change the theme in the app.
 
 ## Translations
 
