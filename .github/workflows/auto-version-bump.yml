@@ -31,8 +31,8 @@ jobs:
           IGNORE_PATTERNS="^\.github/|^CLAUDE\.md$|^README\.md$|^AGENTS\.md$|^SECURITY.*|^\.cache/|marketplace\.json$|^docs/|^attestation-status\.json$"
 
           # Get files changed in the merge commit
-          changed_files=$(git diff --name-only HEAD~1 HEAD)
-          added_files=$(git diff --name-only --diff-filter=A HEAD~1 HEAD)
+          changed_files=$(git diff --no-renames --name-only HEAD~1 HEAD)
+          added_files=$(git diff --no-renames --name-only --diff-filter=A HEAD~1 HEAD)
 
           if [ -z "$changed_files" ]; then
             echo "No files changed, skipping."
