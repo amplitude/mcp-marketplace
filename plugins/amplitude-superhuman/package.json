@@ -6,7 +6,7 @@
     "node": "22.x"
   },
   "devDependencies": {
-    "@superhuman/plugins-sdk": "1.19.0"
+    "@superhuman/plugins-sdk": "1.23.1"
   },
   "overrides": {
     "express": "4.22.3"
