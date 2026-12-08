@@ -30,7 +30,7 @@ The caller provides:
    - `projectId`
    - `limit: <eventsPerWorker>`
    - `cursor: "<cursor>"`
-3. Process returned events and keep only "real-looking" events without descriptions.
+3. Process returned events and keep only "real-looking" events without a saved description.
    - Keep only events where `isInSchema` is `true`.
    - If no events match criteria, halt execution and return that no events require descriptions.
 4. Write CSV with these columns, in this exact order:
@@ -154,7 +154,7 @@ After all descriptions and file paths have been written back to the CSV, run the
 Exclude obvious test/garbage entries. Filter out events that match one or more of:
 
 - Empty or whitespace-only name
-- Events with an existing non-empty `description` (only keep undescribed events)
+- Events with a saved description (only keep undescribed events). Use `descriptionSource`: keep an event when it is not `"saved"`, because `description` can hold an AI-suggested fallback. If `descriptionSource` is absent, keep an event when `description` is empty or whitespace-only.
 - Events where `isInSchema` is `false`
 - Names prefixed with bracketed tags (for example `[Amplitude] Event Name`)
 - Very short names (`len < 3`)
