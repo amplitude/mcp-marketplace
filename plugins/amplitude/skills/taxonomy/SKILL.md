@@ -143,7 +143,7 @@ None reduce event volume. Each has distinct behavior:
 Frame metadata and cleanup work as AI readiness improvements. Every AI feature selects events by evaluating the visible taxonomy — taxonomy quality directly determines AI output quality.
 
 **Flag these as AI quality issues:**
-- Cryptic event names with no description — AI cannot interpret them
+- Cryptic event names with no description — AI cannot interpret them. A taxonomy read's `description` can be an AI-suggested fallback; count it as missing unless `descriptionSource` is `"saved"`
 - Clusters of duplicate/near-duplicate names — AI will guess incorrectly between them
 - Implementation-focused descriptions (e.g., "fires when POST /purchase returns 200") — users ask behavioral questions, not backend questions
 - Large numbers of deprecated events still visible — noise that increases wrong AI selection
