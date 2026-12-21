@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "amplitude",
+  "displayName": "Amplitude",
+  "version": "1.9.1",
+  "description": "Query product data, create charts and dashboards, analyze experiments, manage cohorts, and maintain event and property definitions in Amplitude.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Show daily active users for my Amplitude project over the last 30 days",
+    "How many new users did we get each day last week, and how does Amplitude define a new user?",
+    "Find our saved retention chart in Amplitude and summarize what changed"
+  ],
+  "author": {
+    "name": "Amplitude",
+    "email": "support@amplitude.com",
+    "url": "https://amplitude.com"
+  },
+  "homepage": "https://amplitude.com/docs/amplitude-ai/amplitude-mcp",
+  "repository": "https://github.com/amplitude/mcp-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "analytics",
+    "amplitude",
+    "charts",
+    "dashboards",
+    "experiments",
+    "cohorts",
+    "instrumentation",
+    "tracking"
+  ]
+}
