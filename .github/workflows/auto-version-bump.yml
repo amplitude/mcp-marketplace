@@ -108,12 +108,6 @@ jobs:
           # those in sync with the marketplace versions for the same plugin.
           declare -a bump_summaries=()
           declare -a bump_details=()
-
-          # Antigravity-only plugins that point at another region's MCP server.
-          # They are not in marketplace.json, so they take their parent's version.
-          # Antigravity rejects symlinks that leave the plugin folder, so each
-          # variant keeps a copy of its parent's skills, re-synced on every bump.
-          declare -A region_variants=([amplitude]="amplitude-eu")
           marketplaces=(".claude-plugin/marketplace.json" ".cursor-plugin/marketplace.json")
           primary_marketplace="${marketplaces[0]}"
 
@@ -143,14 +137,6 @@ jobs:
                   '.version = $v' \
                   "$versioned_manifest" > tmp.json && mv tmp.json "$versioned_manifest"
               fi
-            done
-
-            for variant in ${region_variants[$plugin_name]:-}; do
-              rsync -a --delete "plugins/$plugin_name/skills/" "plugins/$variant/skills/"
-              jq --arg v "$new_version" '.version = $v' \
-                "plugins/$variant/.antigravity-plugin/plugin.json" > tmp.json \
-                && mv tmp.json "plugins/$variant/.antigravity-plugin/plugin.json"
-              echo "Synced $variant skills and version $new_version from $plugin_name"
             done
 
             echo "Bumped $plugin_name: $current_version -> $new_version ($bump_type bump)"
@@ -197,7 +183,6 @@ jobs:
 
           git add '.claude-plugin/marketplace.json' '.cursor-plugin/marketplace.json'
           find plugins \( -path '*/.codex-plugin/plugin.json' -o -path '*/.antigravity-plugin/plugin.json' \) -print0 | xargs -0 -r git add
-          git add -A -- ':(glob)plugins/*/skills/**'
           git commit -m "${{ steps.bump.outputs.commit_msg }}"
           git push
 

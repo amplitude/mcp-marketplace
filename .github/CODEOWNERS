@@ -10,7 +10,6 @@
 # Published and experimental plugin content.
 plugins/amplitude/** @amplitude/mcp @amplitude/amplitude-mcp
 plugins/amplitude-experimental/** @amplitude/mcp @amplitude/amplitude-mcp
-plugins/amplitude-eu/** @amplitude/mcp @amplitude/amplitude-mcp
 
 # Taxonomy and data governance skills also require Governance PE review.
 plugins/amplitude/skills/copy-tracking-plan-to-projects/** @amplitude/mcp @amplitude/amplitude-mcp @amplitude/governance-pe
