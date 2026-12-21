@@ -21,16 +21,10 @@ Sign in to only one Amplitude organization during the sign-in flow. Being signed
 
 ### EU data residency
 
-This plugin connects to the US server (`https://mcp.amplitude.com/mcp`). If your Amplitude data is hosted in the EU, add the EU server to your MCP configuration instead:
+This plugin connects to the US server (`https://mcp.amplitude.com/mcp`). If your Amplitude organization is hosted in the EU (you sign in at `app.eu.amplitude.com`), install the `amplitude-eu` plugin instead:
 
-```json
-{
-  "mcpServers": {
-    "amplitude-eu": {
-      "url": "https://mcp.eu.amplitude.com/mcp"
-    }
-  }
-}
+```bash
+agy plugin install amplitude-eu@antigravity-plugins-partners
 ```
 
 ## What you can do

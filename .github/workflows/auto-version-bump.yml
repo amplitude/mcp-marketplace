@@ -139,6 +139,17 @@ jobs:
               fi
             done
 
+            # Region variants (e.g. amplitude-eu) symlink this plugin's skills
+            # and are not in marketplace.json, so they share its version.
+            for variant_dir in plugins/*/; do
+              variant_manifest="${variant_dir}.antigravity-plugin/plugin.json"
+              if [ "$(readlink "${variant_dir}skills" || true)" = "../$plugin_name/skills" ] && [ -f "$variant_manifest" ]; then
+                jq --arg v "$new_version" '.version = $v' \
+                  "$variant_manifest" > tmp.json && mv tmp.json "$variant_manifest"
+                echo "Bumped variant $(basename "$variant_dir") -> $new_version"
+              fi
+            done
+
             echo "Bumped $plugin_name: $current_version -> $new_version ($bump_type bump)"
             bump_summaries+=("$plugin_name to $new_version")
             bump_details+=("$plugin_name: $current_version → $new_version ($bump_type)")
