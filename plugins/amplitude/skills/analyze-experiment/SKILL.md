@@ -1,5 +1,5 @@
 ---
-name: analyze-experiments
+name: analyze-experiment
 description: Designs A/B tests with proper metrics and variants, analyzes running or completed experiments, and interprets results with statistical rigor. Use when setting up experiments, checking experiment status, analyzing results, or making ship decisions.
 x-amp-exclude-when-flags: [mcp-consolidate-flags-experiments]
 ---

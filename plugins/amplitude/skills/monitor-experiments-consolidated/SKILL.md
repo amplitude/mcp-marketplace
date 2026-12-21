@@ -8,7 +8,7 @@ x-amp-flags: [mcp-consolidate-flags-experiments]
 
 Scan active and recently completed experiments, surface what needs attention, and report on the ones that matter.
 
-This is a **monitoring** skill — keep output accessible to non-experts. Avoid statistical jargon (no p-values, no power analysis). For deep-dive analysis of a specific experiment, use the `analyze-experiments` skill instead.
+This is a **monitoring** skill — keep output accessible to non-experts. Avoid statistical jargon (no p-values, no power analysis). For deep-dive analysis of a specific experiment, use the `analyze-experiment` skill instead.
 
 ---
 

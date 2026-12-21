@@ -286,118 +286,15 @@ Deprecation must always follow a phased process. For deletion-focused audits, us
 
 These are Amplitude's defaults. Where the customer has a rule (see "Whose Standard Applies"), theirs wins.
 
-### Event Naming Standards
-
-**Format: `[Object] [Past-Tense Verb]` in Title Case**
-
-| Good | Bad | Why |
-|------|-----|-----|
-| `Song Played` | `Play Song` | Past tense = completed action |
-| `Form Submitted` | `Submit Form` | Noun-first = scannable, sortable |
-| `Product Added` | `product added`, `product_added`, `productAdded` | Amplitude treats different casings as separate events — always use Title Case, not snake_case or camelCase |
-
-**Consistency is the top priority.** If the customer has no naming rule but the taxonomy consistently uses a convention that differs from the ideal, match it rather than introducing a new pattern.
-
-**User perspective, not system perspective:**
-- `Message Sent` (user sent) not `Message Delivered` (system delivered)
-- `Purchase Completed` (user completed) not `Payment Processed` (system processed)
-
-**Specificity balance — one event + properties, not many events:**
-- **Good**: `Order Completed` with property `payment_method`
-- **Bad**: `Credit Card Order Completed`, `Apple Pay Order Completed`
-
-**Cross-platform consistency:** Same user action = same event name across Web, iOS, Android. Platform differences go in a `platform` property.
-
-**One action = one event name.** No duplicates across the codebase.
-
-**Autocapture-first:** Do not recommend custom events for anything already captured by Autocapture: `Page Viewed`, `Element Clicked`, `Element Changed`, `Form Started`, etc.
-
-### Property Naming Standards
-
-- **`snake_case`** for all property names
-- **Descriptive and specific:** `payment_type` not `type`, `error_message` not `message`
-- **Include units when ambiguous:** `video_duration_seconds`, `file_size_mb`, `price_usd`
-- **Timestamp convention:** `[event_name]_at` (e.g., `product_added_at`)
-- **Consistent across events:** Same property name for the same concept everywhere. `product_name` must be `product_name` on every event — not `name`, `prod_name`, etc.
-- **Distinct names for distinct concepts:** `login_method` and `payment_method`, not generic `method` for both
-- **Dot notation:** Means a nested object was passed (Amplitude creates it automatically). Don't use dot notation in property names directly unless intending nested objects. During audits, a cluster of dot notation properties is a cleanup signal — check which are actually being queried. If a significant portion are unused, recommend trimming the object at the source to reduce taxonomy noise.
-
-### Property Type Standards
-
-| Type | Format | Example |
-|------|--------|---------|
-| IDs | Always string | `"user_id": "12345"` not `12345` |
-| Counts/amounts | Number | `"order_total": 59.99` |
-| Flags | Boolean | `"is_premium": true` |
-| Timestamps | ISO 8601 string | `"2024-03-10T14:30:00Z"` |
-| Enums/status | String | `"status": "In Progress"` |
-| Null handling | Pick one approach per property | Omit, `null`, or sentinel string like `"Unknown"` — never mix. Using an explicit sentinel string lets you distinguish intentionally unavailable values from instrumentation bugs. Inconsistent null handling is one of the most common causes of incorrect property filters and broken funnels. |
-
-### User Identification Standards
-
-- **Anonymous users:** Set `device_id` only. Do NOT set `user_id`.
-- **Authenticated users:** Set a unique, stable `user_id` per verified user. Never set before login/verification.
-- **Server-side events:** Include a unique `insert_id` per event for deduplication (7-day window).
-- **Sessions:** Use a consistent `session_id` within a session; for server-side, use the UNIX timestamp of the first session event.
-
-### Structural Patterns
-
-- **A/B experiments:** Track as list user properties, not events
-- **Errors:** One `Error Encountered` event with `error_type`/`error_category` property
-- **E-commerce:** Use `product_engagement` (items in this action) + `cart_contents` (full cart snapshot) arrays
-- **B2B:** Instrument at least one group type (`org_id`, `account_id`)
-- **Property consistency for funnels:** Capture the same property (e.g., `product_id`) across all events in a funnel
-
-### Category Assignment
-
-Use the Amplitude category metadata field — don't embed prefixes in event names. Common categories:
-
-| Category | Purpose | Examples |
-|----------|---------|---------|
-| Lifecycle | User journey milestones | Signup Completed, Trial Started, Subscription Cancelled |
-| Feature | Core product functionality | Task Created, Document Edited, Report Generated |
-| Engagement | Navigation and UI interaction | Page Viewed, Button Clicked, Search Performed |
-| Transaction | Revenue events | Purchase Completed, Checkout Started, Refund Requested |
-| System | Technical health | Error Occurred, API Request Completed, Timeout Occurred |
-| Growth | Acquisition and referral | Invite Sent, Share Completed, Referral Reward Earned |
-
-**Assignment heuristics:**
-- If an event represents a first-time or milestone user action (signup, first purchase, first invite), prefer **Lifecycle** over Feature or Transaction.
-- If an event records a click or view that is not a core product action, prefer **Engagement** over Feature.
-- Integration-sourced events (`[Appboy]`, `[Adjust]`, etc.) may not fit neatly — assign System or Growth based on the integration's purpose, or leave unassigned.
-- When the correct category is ambiguous, ask the customer rather than guessing.
+Read `references/instrumentation-standards.md` before proposing or reviewing
+event or property names. It covers event naming, property naming, property
+types, user identification, structural patterns, and category assignment.
 
 ## Scoring and Prioritizing Issues
 
-Three dimensions:
-
-### 1. Issue Impact
-
-| Level | Points | Definition | Examples |
-|-------|--------|------------|---------|
-| HIGH | 3 | Name is ambiguous — analyst cannot reliably interpret it | Jargon, acronyms, blob words, confusable names |
-| MEDIUM | 2 | Name is interpretable but taxonomy is messier for it | Breaking the customer's declared standard, convention outliers, unexpected events not on plan |
-| LOW | 1 | Name is clear; issue is missing polish | Missing description when name is self-explanatory |
-
-### 2. Event Importance
-
-- **Query frequency:** 30/60/90/180-day counts — high-query events affect more analyses
-- **Volume:** High-volume = more cost and risk
-- **First seen:** Very recent = validate early before issues compound
-- **Last seen:** Distant = staleness signal
-
-### 3. Effort
-
-- **Low:** Metadata-only changes (descriptions, display names, categories, tags, hiding)
-- **Medium:** Requires stakeholder validation or dependency checks
-- **High:** Requires codebase changes or integration reconfiguration
-
-**Prioritization:** Lead with high-impact issues on high-importance events. Stale/test events are quick wins — surface them below real data quality problems.
-
-**Health grade:** (Total Points Earned / Total Points Possible) x 100%
-- 0-49%: Needs Improvement
-- 50-79%: Meets Expectations
-- 80-100%: Exceeds Expectations
+Score each issue on impact, event importance, and effort, then compute a
+health grade. The point values, grade bands, and prioritization rules are in
+`references/audit-reference.md`.
 
 ## Authority Boundaries (Metadata-Only)
 
@@ -419,67 +316,9 @@ Three dimensions:
 
 # Layer 3: Detection Reference
 
-## Detection Signals and Thresholds
-
-Default lookback: **180 days**.
-
-| Signal | Priority | Action |
-|--------|----------|--------|
-| Semantically unclear name | HIGH | Add display name + description |
-| Missing description (unclear name) | HIGH | Add description following AI readiness formula |
-| Semantic duplicate (true — same meaning, different casing) | HIGH | Merge or disambiguate |
-| Semantic duplicate (similar — different names, same action) | HIGH | Investigate; merge or disambiguate |
-| Zero volume (180 days) | MEDIUM | Investigate before acting |
-| Zero queries (180 days) | MEDIUM | Check asset dependencies first |
-| Duplicate property across event + user scope | MEDIUM | Clarify correct source of truth |
-| Missing description (clear name) | LOW | Add description; deprioritize |
-| Missing category | LOW | Add category |
-| Breaks a customer-declared rule (Data → Settings or AI Context) | MEDIUM | Fix on a branch; cite the rule and its source |
-| Value outside a customer's allowed list | MEDIUM; HIGH when ingested data already uses the value | Fix the allowed values on a branch; ask what the stray value should map to |
-| Naming convention outlier (no customer rule) | LOW | Flag for future realignment |
-| Unexpected event/property | LOW | Add to plan or block after review |
-| Stale (last seen beyond lookback) | LOW | Quick win — schedule for deprecation |
-| Single-day (first seen = last seen) | LOW | Quick win — likely test; verify first |
-| Test/QA artifact (`test_`, `debug_`, `tmp_`, `_qa`) | LOW | Quick win — standard deprecation process |
-
-**Exception:** When customer is near quota, Stale/Single-day/Test signals become elevated priority.
-
-## Key Audit Metrics
-
-| Metric | Impact |
-|--------|--------|
-| % of types at quota limit | HIGH when >90% |
-| New types added in last 7 days (spike = possible dynamic value leak) | HIGH if spike |
-| Total event volume change in last 7 days | HIGH if unexpected |
-| Number of duplicate types by name | HIGH |
-| Group types not instrumented (B2B products) | HIGH |
-| A/B experiments tracked as events instead of user properties | MEDIUM |
-| Events with zero queries in 180 days | MEDIUM |
-| Events with zero volume in 180 days | MEDIUM |
-| Single-day events | MEDIUM |
-| % of live events with descriptions | LOW |
-| % of live events with categories | LOW |
-| Number of Unexpected events/properties | LOW |
-| Naming convention inconsistencies | LOW |
-
-## Good vs. Bad Metadata Examples
-
-**Display names:**
-
-| Before | After |
-|--------|-------|
-| `catSelectClick` | `Category Selected` |
-| `pgVw` | `Page Viewed` |
-| `ord_compl_v2` | `Order Completed` |
-| `usr_prop_acct_tier` | `Account Tier` |
-
-**Descriptions:**
-
-| Bad (implementation-focused) | Good (intent + context) |
-|------------------------------|------------------------|
-| "Fired on click handler for nav component" | "Triggered when a customer selects a product category from the navigation menu. Example categories: Electronics, Apparel, Home." |
-| "Event fired on submit" | "Triggered when a user completes checkout and confirms their order. Includes all line items, discounts applied, and final order total." |
-| "See tracking plan" | "Fired the first time a new user completes onboarding by verifying their email. Fires once per user lifetime only." |
+Detection signals and thresholds, key audit metrics, and good vs. bad
+metadata examples are in `references/audit-reference.md`. Read it before
+running an audit or scoring findings.
 
 ---
 
