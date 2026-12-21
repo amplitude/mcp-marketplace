@@ -1,6 +1,6 @@
 # Amplitude
 
-Connect Antigravity to Amplitude's hosted MCP server to query product data, create and update charts and dashboards, analyze experiments, manage cohorts, and maintain event and property definitions. Every action uses your existing Amplitude permissions.
+Connect Antigravity to Amplitude's hosted MCP servers (US and EU) to query product data, create and update charts and dashboards, analyze experiments, manage cohorts, and maintain event and property definitions. Every action uses your existing Amplitude permissions.
 
 ## Requirements
 
@@ -14,24 +14,14 @@ Connect Antigravity to Amplitude's hosted MCP server to query product data, crea
    agy plugin install amplitude@antigravity-plugins-partners
    ```
 
-2. The first time the agent uses an Amplitude tool, your browser opens the Amplitude sign-in page. Sign in and approve access.
+2. In **Plugins → Installed → Amplitude**, choose **Sign in** on the server for your region, then sign in and approve access:
+   - `amplitude` for US-hosted organizations (`app.amplitude.com`)
+   - `amplitude-eu` for EU-hosted organizations (`app.eu.amplitude.com`)
 3. Ask: "What Amplitude projects can I access?" A list of your projects confirms the connection.
 
 Sign in to only one Amplitude organization during the sign-in flow. Being signed in to several organizations at once can cause it to fail.
 
-### EU data residency
-
-This plugin connects to the US server (`https://mcp.amplitude.com/mcp`). If your Amplitude data is hosted in the EU, add the EU server to your MCP configuration instead:
-
-```json
-{
-  "mcpServers": {
-    "amplitude-eu": {
-      "url": "https://mcp.eu.amplitude.com/mcp"
-    }
-  }
-}
-```
+The server for the other region stays unconnected and is not used. To hide it, disable it from its menu in the MCP manager, or run `agy mcp disable amplitude-eu` (or `agy mcp disable amplitude` for EU organizations).
 
 ## What you can do
 

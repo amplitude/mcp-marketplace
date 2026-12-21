@@ -2,6 +2,9 @@
   "mcpServers": {
     "amplitude": {
       "url": "https://mcp.amplitude.com/mcp"
+    },
+    "amplitude-eu": {
+      "url": "https://mcp.eu.amplitude.com/mcp"
     }
   }
 }
