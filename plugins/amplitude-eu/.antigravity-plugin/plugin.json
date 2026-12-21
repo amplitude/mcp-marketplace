@@ -1,7 +1,7 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "amplitude-eu",
-  "displayName": "Amplitude (EU)",
+  "displayName": "Amplitude EU",
   "version": "1.10.0",
   "description": "For Amplitude organizations hosted in the EU. Query product data, create charts and dashboards, analyze experiments, manage cohorts, and maintain event and property definitions in Amplitude.",
   "logo": "assets/logo.svg",

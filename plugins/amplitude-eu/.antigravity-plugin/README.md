@@ -1,4 +1,4 @@
-# Amplitude (EU)
+# Amplitude EU
 
 Connect Antigravity to Amplitude's hosted MCP server in the EU to query product data, create and update charts and dashboards, analyze experiments, manage cohorts, and maintain event and property definitions. Every action uses your existing Amplitude permissions.
 
