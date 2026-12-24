@@ -3,6 +3,24 @@ name: amplitude-analyze-account-health
 description: "Summarizes B2B account health in Amplitude from usage, engagement, risk signals, and expansion potential. Use when the user asks \"how is this account doing\", \"prepare for a renewal\", or \"prepare a QBR\". Don't use for product-wide metrics (use amplitude-create-chart)."
 ---
 
+## Available MCP tools
+
+| Tool | Mode | Purpose |
+| --- | --- | --- |
+| `get_amplitude_context` | Read | Lists the user's projects and returns project settings. |
+| `search_amp_entities` | Read | Finds saved charts, dashboards, events, and other entities by name. |
+| `query_amplitude_data` | Read | Runs a chart query. Needs `projectId` and a chart definition. |
+| `use_amplitude_ai_feedback` | Read | Returns customer feedback themes and quotes. Needs `projectId`. |
+
+## Standard workflow
+
+1. **Find the project and IDs.** Call `get_amplitude_context` to find the project, unless the user gave an Amplitude URL. Look up names and IDs with the tools above. Never guess them.
+2. **Read only what you need.** Limit queries to the project, dates, and segments that answer the question.
+3. **Check before changing anything.** This workflow only reads data. If the user asks to create or change something in Amplitude, describe the change and get their approval first.
+4. **Verify the result.** Check that the results cover the period and project the user asked about, then link the charts or other sources you used.
+
+Follow the detailed instructions below within these four steps.
+
 # Analyze Account Health
 
 Deep-dive into a B2B account's product usage to prepare for QBRs, assess renewal risk, identify expansion opportunities, or prioritize CS outreach.
@@ -179,7 +197,7 @@ Structure output as follows:
    - Evidence: "[Quote]" - [Source, Date]
    - *Roadmap status: [On roadmap/Not planned/Considering]*
 
-### What They Love ❤️
+### What They Love ❤
 1. **[Feature]**: "[Quote]"
 
 ---

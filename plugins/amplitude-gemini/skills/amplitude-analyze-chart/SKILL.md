@@ -3,6 +3,26 @@ name: amplitude-analyze-chart
 description: "Answers questions from an Amplitude chart or dashboard link by reading its definition and data. Use when the user pastes an Amplitude URL or asks \"what does this chart show\" or \"why did this metric change\". Don't use for creating a chart from scratch (use amplitude-create-chart) or reviewing a whole dashboard (use amplitude-analyze-dashboard)."
 ---
 
+## Available MCP tools
+
+| Tool | Mode | Purpose |
+| --- | --- | --- |
+| `get_amplitude_context` | Read | Lists the user's projects and returns project settings. |
+| `get_from_url` | Read | Turns an Amplitude URL into an entity type and ID. |
+| `get_amplitude_charts` | Read | Returns links, definitions, or data for saved charts. Needs chart IDs. |
+| `query_amplitude_data` | Read | Runs a chart query. Needs `projectId` and a chart definition. |
+| `render_amplitude_chart` | Read | Shows a queried chart to the user. |
+| `use_amp_dashboards` | Read and write | Reads, creates, or edits dashboards, depending on `action`. |
+
+## Standard workflow
+
+1. **Find the project and IDs.** Call `get_amplitude_context` to find the project, unless the user gave an Amplitude URL. Look up names and IDs with the tools above. Never guess them.
+2. **Read only what you need.** Limit queries to the project, dates, and segments that answer the question.
+3. **Check before changing anything.** This workflow only reads data. If the user asks to create or change something in Amplitude, describe the change and get their approval first.
+4. **Verify the result.** Check that the results cover the period and project the user asked about, then link the charts or other sources you used.
+
+Follow the detailed instructions below within these four steps.
+
 # Chart Link Analysis
 
 Second most common job: the user pastes a link and wants the analysis

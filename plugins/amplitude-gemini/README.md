@@ -6,6 +6,8 @@ Connects Gemini agent to Amplitude's hosted MCP server, with skills for charts, 
 
 - An Amplitude account with access to at least one project.
 - An organization hosted in the US (`app.amplitude.com`). This package doesn't include the EU server.
+- Permission in Amplitude for what you ask Gemini to do. Creating a dashboard needs a role that can create content.
+- OAuth sign-in. The Amplitude MCP server supports the `all:read`, `all:write`, and `offline_access` scopes.
 
 ## Setup
 

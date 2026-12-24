@@ -3,6 +3,25 @@ name: amplitude-analyze-dashboard
 description: "Reviews an Amplitude dashboard, surfacing key takeaways, anomalies, and areas of concern. Use when the user asks to \"analyze this dashboard\", \"summarize our dashboard\", or \"prepare me for a metrics review\". Don't use for one chart (use amplitude-analyze-chart) or building a dashboard (use amplitude-create-dashboard)."
 ---
 
+## Available MCP tools
+
+| Tool | Mode | Purpose |
+| --- | --- | --- |
+| `get_amplitude_context` | Read | Lists the user's projects and returns project settings. |
+| `get_from_url` | Read | Turns an Amplitude URL into an entity type and ID. |
+| `get_amplitude_charts` | Read | Returns links, definitions, or data for saved charts. Needs chart IDs. |
+| `use_amplitude_ai_feedback` | Read | Returns customer feedback themes and quotes. Needs `projectId`. |
+| `use_amp_dashboards` | Read and write | Reads, creates, or edits dashboards, depending on `action`. |
+
+## Standard workflow
+
+1. **Find the project and IDs.** Call `get_amplitude_context` to find the project, unless the user gave an Amplitude URL. Look up names and IDs with the tools above. Never guess them.
+2. **Read only what you need.** Limit queries to the project, dates, and segments that answer the question.
+3. **Check before changing anything.** This workflow only reads data. If the user asks to create or change something in Amplitude, describe the change and get their approval first.
+4. **Verify the result.** Check that the results cover the period and project the user asked about, then link the charts or other sources you used.
+
+Follow the detailed instructions below within these four steps.
+
 # Analyze Dashboard
 
 ## When to Use
@@ -78,7 +97,7 @@ Present a structured summary:
 
 - Be comprehensive in your investigation and analysis but concise, actionable, and metric-backed in your response.
 - Do not repeat the same takeaway multiple times across sections.
-- Always link referenced charts using markdown (e.g., `[DAU](https://app.amplitude.com/...)`). In terminal mode, don't share your sources to keep the response clean but if specifically asked, group all references and links in a "Sources" section at the bottom in the same markdown format (e.g., `[DAU and main takeaway where the metric is referenced](https://app.amplitude.com/...)`) to keep the main response clean.
+- Always link referenced charts using markdown (e.g., `[DAU](https://app.amplitude.com/...)`).
 - Do not quote exact full Amplitude links in the main sections. Concisely reference the chart, metric, or entity name instead so it's easy to read the main sections.
 - Flag metrics that changed more than 10% week-over-week
 - Note any charts with data quality issues

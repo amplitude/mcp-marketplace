@@ -3,6 +3,23 @@ name: amplitude-analyze-feedback
 description: "Groups customer feedback in Amplitude into themes such as feature requests, bugs, pain points, and praise. Use when the user asks \"what are customers saying\", \"summarize feedback\", or \"top complaints\". Don't use for behavioral metrics (use amplitude-create-chart) or a full opportunity review (use amplitude-discover-opportunities)."
 ---
 
+## Available MCP tools
+
+| Tool | Mode | Purpose |
+| --- | --- | --- |
+| `get_amplitude_context` | Read | Lists the user's projects and returns project settings. |
+| `use_amplitude_ai_feedback` | Read | Returns customer feedback themes and quotes. Needs `projectId`. |
+| `use_amplitude_cohorts` | Read and write | Reads or creates cohorts, depending on `action`. |
+
+## Standard workflow
+
+1. **Find the project and IDs.** Call `get_amplitude_context` to find the project, unless the user gave an Amplitude URL. Look up names and IDs with the tools above. Never guess them.
+2. **Read only what you need.** Limit queries to the project, dates, and segments that answer the question.
+3. **Check before changing anything.** This workflow only reads data. If the user asks to create or change something in Amplitude, describe the change and get their approval first.
+4. **Verify the result.** Check that the results cover the period and project the user asked about, then link the charts or other sources you used.
+
+Follow the detailed instructions below within these four steps.
+
 # Analyze Feedback
 
 Perform comprehensive feedback reviews, investigate specific feature requests, understand customer sentiment, then prepare concise but actionable voice-of-customer presentations
@@ -40,7 +57,7 @@ Structure as:
 1. **Summary**: Concise one-liner explaining the number of feedback sources and mentions analyzed along with the key takeaways from the analysis.
 2. **Urgent Issues 🚩**: Top bugs, issues, or pain-points noted by customers. Share 3-4 themes here unless prompted otherwise.
 3. **Top Feature Requests 💡**: Top feature requests noted by customers. Share 3-4 themes here unless prompted otherwise.
-4. **Praises ❤️**: Top praises or loved features noted by customers. Share 1-2 themes here unless prompted otherwise.
+4. **Praises ❤**: Top praises or loved features noted by customers. Share 1-2 themes here unless prompted otherwise.
 5. **Sentiment Analysis**: Share a very concise overview of the themes, sentiment on a scale from 1-5 (5 being highest), and snippets of evidence.
 6. **Prioritized Recommendations**: Very concise section recapping the top 3-7 specific actionable recommendations (unless prompted otherwise) to follow-up on. Inlcude [p0],[p1],[p2],[p3] in front of each title to help size priority with p0 being most urgent and p3 being least.
 

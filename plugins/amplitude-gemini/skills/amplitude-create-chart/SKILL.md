@@ -3,6 +3,26 @@ name: amplitude-create-chart
 description: "Builds Amplitude charts from a plain-language question, covering segmentation, funnels, retention, sessions, and data tables. Use when the user asks to \"create a chart\", \"show daily active users\", \"build a funnel\", or change a saved chart. Don't use for explaining an existing chart link (use amplitude-analyze-chart) or building a full dashboard (use amplitude-create-dashboard)."
 ---
 
+## Available MCP tools
+
+| Tool | Mode | Purpose |
+| --- | --- | --- |
+| `get_amplitude_context` | Read | Lists the user's projects and returns project settings. |
+| `get_from_url` | Read | Turns an Amplitude URL into an entity type and ID. |
+| `search_amp_entities` | Read | Finds saved charts, dashboards, events, and other entities by name. |
+| `get_amplitude_charts` | Read | Returns links, definitions, or data for saved charts. Needs chart IDs. |
+| `query_amplitude_data` | Read | Runs a chart query. Needs `projectId` and a chart definition. |
+| `render_amplitude_chart` | Read | Shows a queried chart to the user. |
+
+## Standard workflow
+
+1. **Find the project and IDs.** Call `get_amplitude_context` to find the project, unless the user gave an Amplitude URL. Look up names and IDs with the tools above. Never guess them.
+2. **Read only what you need.** Limit queries to the project, dates, and segments that answer the question.
+3. **Check before changing anything.** This workflow only reads data. If the user asks to create or change something in Amplitude, describe the change and get their approval first.
+4. **Verify the result.** Check that the results cover the period and project the user asked about, then link the charts or other sources you used.
+
+Follow the detailed instructions below within these four steps.
+
 # Build Charts With Typed Params
 
 Express the chart as typed, UI-shaped parameters and let the server compile it.
@@ -276,4 +296,4 @@ rather than trying a third spelling.
 2. Widen `date_range` — the window may predate instrumentation.
 3. Drop `segments`, then `where`, to find which filter empties the result.
 4. For property aggregations, confirm the property is in the event's `group_by`.
-5. Confirm the event is still arriving with `check_for_recent_event_ingestion`.
+5. If the result is still empty, tell the user the event may have stopped arriving.

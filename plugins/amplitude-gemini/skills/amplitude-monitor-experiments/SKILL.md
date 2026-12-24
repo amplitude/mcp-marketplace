@@ -3,6 +3,24 @@ name: amplitude-monitor-experiments
 description: "Reviews active and recently completed Amplitude experiments and reports on the most important ones. Use when the user asks to \"check on experiments\", \"what experiments are running\", or \"experiment status\". Don't use for designing a new experiment or analyzing metrics unrelated to experiments."
 ---
 
+## Available MCP tools
+
+| Tool | Mode | Purpose |
+| --- | --- | --- |
+| `get_amplitude_context` | Read | Lists the user's projects and returns project settings. |
+| `search_amp_entities` | Read | Finds saved charts, dashboards, events, and other entities by name. |
+| `use_amplitude_ai_feedback` | Read | Returns customer feedback themes and quotes. Needs `projectId`. |
+| `use_amp_experiments` | Read and write | Reads, creates, or edits experiments, depending on `action`. |
+
+## Standard workflow
+
+1. **Find the project and IDs.** Call `get_amplitude_context` to find the project, unless the user gave an Amplitude URL. Look up names and IDs with the tools above. Never guess them.
+2. **Read only what you need.** Limit queries to the project, dates, and segments that answer the question.
+3. **Check before changing anything.** This workflow only reads data. If the user asks to create or change something in Amplitude, describe the change and get their approval first.
+4. **Verify the result.** Check that the results cover the period and project the user asked about, then link the charts or other sources you used.
+
+Follow the detailed instructions below within these four steps.
+
 # Experiment Monitor & Report Generator
 
 Scan active and recently completed experiments, surface what needs attention, and report on the ones that matter.
@@ -66,7 +84,7 @@ Amplitude:search_amp_entities({
 4. Resolve metric names via `Amplitude:search_amp_entities({ entityTypes: ["METRIC"], appIds: [projectId], queries: [], limitPerQuery: 50 })`. Build `{ id: name }` mapping.
 5. Only for running/recently completed feature experiments with a verified past analysis start date and metrics configured, call `Amplitude:use_amp_experiments({ action: "analyze", id: "<id>" })` (no metricIds) to get primary metric results and data quality flags. This data feeds both the summary table and the deep-dives.
 
-**CRITICAL: Never show raw metric IDs to the user.** If a metric name can't be resolved, describe it by its role (e.g., "primary metric", "guardrail metric") — do NOT display strings like "rrgtky08" or "Metric gvgb5efj". Metric IDs are internal identifiers that mean nothing to a human reader.
+**Refer to metrics by name.** If a metric name can't be resolved, describe it by its role (e.g., "primary metric", "guardrail metric") — do NOT display strings like "rrgtky08" or "Metric gvgb5efj". Metric IDs are internal identifiers that mean nothing to a human reader.
 
 ---
 
@@ -180,7 +198,7 @@ If issues found, report before the primary metric:
 
 If SRM is detected or a Critical flag fails:
 ```
-⚠️ Results below should be interpreted with caution due to [issue].
+⚠ Results below should be interpreted with caution due to [issue].
 ```
 
 **Primary Metric:**
