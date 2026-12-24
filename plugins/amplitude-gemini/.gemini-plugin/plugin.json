@@ -1,0 +1,26 @@
+{
+  "name": "amplitude-analytics",
+  "displayName": "Amplitude",
+  "version": "1.0.0",
+  "description": "Query product data, create charts and dashboards, review experiments, and understand customer feedback and account health in Amplitude.",
+  "author": {
+    "name": "Amplitude",
+    "email": "support@amplitude.com",
+    "url": "https://amplitude.com"
+  },
+  "homepage": "https://amplitude.com/docs/amplitude-ai/amplitude-mcp",
+  "repository": "https://github.com/amplitude/mcp-marketplace",
+  "license": "MIT",
+  "keywords": ["amplitude", "analytics", "charts", "dashboards", "experiments", "feedback"],
+  "skills": [
+    "./skills/amplitude-create-chart/SKILL.md",
+    "./skills/amplitude-analyze-chart/SKILL.md",
+    "./skills/amplitude-create-dashboard/SKILL.md",
+    "./skills/amplitude-analyze-dashboard/SKILL.md",
+    "./skills/amplitude-monitor-experiments/SKILL.md",
+    "./skills/amplitude-analyze-feedback/SKILL.md",
+    "./skills/amplitude-analyze-account-health/SKILL.md",
+    "./skills/amplitude-discover-opportunities/SKILL.md"
+  ],
+  "mcpServers": "./.mcp.json"
+}
