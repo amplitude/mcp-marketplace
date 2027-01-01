@@ -47,6 +47,21 @@ Install from the [Cursor Marketplace](https://cursor.com/marketplace) or add man
 gemini extensions install https://github.com/amplitude/mcp-marketplace
 ```
 
+### Agent Foundation (a13n)
+
+Amplitude's remote MCP server is included as a built-in preset (OAuth) in [Agent Foundation (a13n)](https://a13n.dev/integrations/#amplitude), or import this Harness UI MCP server definition:
+
+```yaml
+schema_version: "2"
+kind: mcp_server
+id: mcp-amplitude
+name: Amplitude
+transport:
+  url: https://mcp.amplitude.com/mcp
+  oauth:
+    registration: dcr
+```
+
 ---
 
 ## Local development
